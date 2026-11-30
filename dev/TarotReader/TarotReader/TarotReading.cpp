@@ -122,3 +122,30 @@ void TarotReading::DisplayThreeCardSpread(const TarotCard& past, bool pastRevers
 		<< futureOrientation
 		<< "\n";
 }
+void TarotReading::DisplayMeaning(const std::string& position, const TarotCard& card, bool isReversed) const
+{
+	ConsoleColor::Print("\n----------------------------------------\n",
+		ConsoleColor::Ink::Purple);
+	ConsoleColor::Print(position + " - " + card.GetName() + "\n", ConsoleColor::Ink::Yellow);
+
+	if (isReversed)
+	{
+		ConsoleColor::Print("REVERSED\n", ConsoleColor::Ink::Red);
+	}
+	else
+	{
+		ConsoleColor::Print("UPRIGHT\n", ConsoleColor::Ink::Green);
+	}
+	ConsoleColor::Print("Keywords: ", ConsoleColor::Ink::Cyan);
+	std::cout << card.GetKeywords() << "\n\n";
+	ConsoleColor::Print("Meaning:", ConsoleColor::Ink::Cyan);
+	if (isReversed)
+	{
+		std::cout << card.GetReversedMeaning() << "\n";
+	}
+	else
+	{
+		std::cout << card.GetUprightMeaning() << "\n"
+			;
+	}
+}
