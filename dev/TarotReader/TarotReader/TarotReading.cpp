@@ -67,3 +67,58 @@ void TarotReading::ThreeCardReading()
 	std::cout << question << "\n";
 
 }
+
+void TarotReading::DisplayThreeCardSpread(const TarotCard& past, bool pastReversed, const TarotCard& present, bool presentReversed, const TarotCard& future, bool futureReversed) const
+{
+	std::vector<std::string>pastArt = past.GetAsciiLines();
+	std::vector<std::string> presentArt = present.GetAsciiLines();
+	std::vector<std::string> futureArt = future.GetAsciiLines();
+	const int columnWidth = 30;
+	ConsoleColor::Print("\n==========================================================================================\n",
+		ConsoleColor::Ink::Purple);
+	std::cout << std::setw(columnWidth)
+		<< std::left
+		<< "          PAST"
+		<< std::setw(columnWidth)
+		<< "          PRESENT"
+		<< std::setw(columnWidth)
+		<< "          FUTURE"
+		<< "\n";
+	ConsoleColor::Print("\n==========================================================================================\n",
+		ConsoleColor::Ink::Purple);
+	for (int i = 0; i < static_cast<int>(pastArt.size()); i++)
+	{
+		std::cout << std::setw(columnWidth)
+			<< std::left
+			<< pastArt[i]
+			<< std::setw(columnWidth)
+			<< presentArt[i]
+			<< std::setw(columnWidth)
+			<< futureArt[i]
+			<< "\n";
+	}
+	std::cout << "\n";
+	std::string pastOrientation = "UPRIGHT";
+	if (pastReversed)
+	{
+		pastOrientation = "REVERSED";
+	}
+	std::string presentOrientation = "UPRIGHT";
+	if (presentReversed)
+	{
+		presentOrientation = "REVERSED";
+	}
+	std::string futureOrientation = "UPRIGHT";
+	if (futureReversed)
+	{
+		futureOrientation = "REVERSED";
+	}
+	std::cout << std::setw(columnWidth)
+		<< std::left
+		<< pastOrientation
+		<< std::setw(columnWidth)
+		<< presentOrientation
+		<< std::setw(columnWidth)
+		<< futureOrientation
+		<< "\n";
+}
