@@ -40,3 +40,7 @@ void TarotReading::OneCardReading()
 	ConsoleColor::Print("\nYour question: ", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n";
 }
+void TarotReading::ThreeCardReading()
+{
+
+}

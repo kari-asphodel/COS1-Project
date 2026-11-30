@@ -61,7 +61,7 @@ void TarotCard::DisplayCard() const
 std::vector<std::string>TarotCard::GetAsciiLines() const
 {
 	std::vector<std::string>lines;
-
+	std::string line;
 	std::stringstream stream(asciiArt);
 
 	while (std::getline(stream, line))

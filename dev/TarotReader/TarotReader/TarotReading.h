@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include <TarotDeck.h>
+#include "TarotDeck.h"
 class TarotReading
 {
 public:
