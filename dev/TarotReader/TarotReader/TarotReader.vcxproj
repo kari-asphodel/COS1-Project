@@ -204,6 +204,7 @@
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ReadingRecord.cpp" />
+    <ClCompile Include="Sound.cpp" />
     <ClCompile Include="TarotCard.cpp" />
     <ClCompile Include="TarotDeck.cpp" />
     <ClCompile Include="TarotReading.cpp" />
@@ -213,6 +214,7 @@
     <ClInclude Include="ConsoleColor.h" />
     <ClInclude Include="Input.h" />
     <ClInclude Include="ReadingRecord.h" />
+    <ClInclude Include="Sound.h" />
     <ClInclude Include="TarotCard.h" />
     <ClInclude Include="TarotConstants.h" />
     <ClInclude Include="TarotDeck.h" />

@@ -10,4 +10,11 @@ namespace TarotConstants
 
 	constexpr int ThreeCardSpreadSize = 3;
 	constexpr int SpreadColumnWidth = 30;
+
+
+	constexpr const char* WelcomeSound("audio/welcome.wav");
+	constexpr const char* ShuffleSound("audio/shuffle.wav");
+	constexpr const char* RevealSound("audio/reveal.wav");
+	constexpr const char* ErrorSound("audio/error.wav");
+	constexpr const char* GoodbyeSound("audio/goodbye.wav");
 }
