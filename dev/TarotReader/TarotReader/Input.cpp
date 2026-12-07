@@ -55,5 +55,5 @@ void Input::WaitForEnter()
 {
 	ConsoleColor::Print("\nPress enter to continue....\n", ConsoleColor::Ink::Cyan);
 	std::string input;
-	std::getline(std:cin, input);
+	std::getline(std::cin, input);
 }
