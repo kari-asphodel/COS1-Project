@@ -42,9 +42,12 @@ void App::Run()
 			BrowseCards();
 			break;
 		case 4:
-			DisplayAbout();
+			reading.DisplayHistory();
 			break;
 		case 5:
+			DisplayAbout();
+			break;
+		case 6:
 			std::cout << "\nThe cards have spoken. Until next time.\n";
 			break;
 		default:
@@ -71,8 +74,9 @@ void App::DisplayMenu() const
 	ConsoleColor::Print("1. One-Card Reading\n", ConsoleColor::Ink::Cyan);
 	ConsoleColor::Print("2. Three-Card Reading\n", ConsoleColor::Ink::Cyan);
 	ConsoleColor::Print("3. Browse the Major Arcana\n", ConsoleColor::Ink::Cyan);
-	ConsoleColor::Print("4. About Tarot\n", ConsoleColor::Ink::Cyan);
-	ConsoleColor::Print("5. Exit\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("4. View History\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("5. About Tarot\n", ConsoleColor::Ink::Cyan);
+	ConsoleColor::Print("6. Exit\n", ConsoleColor::Ink::Cyan);
 	std::cout << "\n";
 }
 
