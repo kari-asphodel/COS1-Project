@@ -19,6 +19,12 @@ void App::Run()
 
 	while (choice != TarotConstants::MenuMax)
 	{
+		if (!deck.IsLoad())
+		{
+			ConsoleColor::Print("\nThe tarot deck could not be loaded.\n", ConsoleColor::Ink::Red);
+			ConsoleColor::Print("\nThe program cannot continue.\n", ConsoleColor::Ink::Red);
+			return;
+		}
 		DisplayMenu();
 
 		choice = Input::GetNumber("Choose your path: ", TarotConstants::MenuMin, TarotConstants::MenuMax);
