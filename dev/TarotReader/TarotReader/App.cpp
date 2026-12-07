@@ -2,6 +2,7 @@
 #include "ConsoleColor.h"
 #include "Input.h"
 #include "TarotConstants.h"
+#include "Sound.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -15,6 +16,7 @@ App::App() : reading(deck)
 void App::Run()
 {
 	DisplayWelcome();
+	Sound::Play(TarotConstants::WelcomeSound);
 	int choice = 0;
 
 	while (choice != TarotConstants::MenuMax)
@@ -49,6 +51,8 @@ void App::Run()
 			break;
 		case 6:
 			std::cout << "\nThe cards have spoken. Until next time.\n";
+			std::cout << std::flush;
+			Sound::Play(TarotConstants::GoodbyeSound, false);
 			break;
 		default:
 			ConsoleColor::Print("\nThe cards do not recognize that choice.\n", ConsoleColor::Ink::Red);

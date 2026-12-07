@@ -1,6 +1,7 @@
 #include "Input.h"
 #include "ConsoleColor.h"
-
+#include "Sound.h"
+#include "TarotConstants.h"
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -19,11 +20,13 @@ int Input::GetNumber(const std::string& prompt, int min, int max)
 			int number = std::stoi(input, &processedCharacters);
 			if (processedCharacters != input.length())
 			{
+				Sound::Play(TarotConstants::ErrorSound);
 				ConsoleColor::Print("Please enter numbers only.\n", ConsoleColor::Ink::Red);
 				continue;
 			}
 			if (number < min || number > max)
 			{
+				Sound::Play(TarotConstants::ErrorSound);
 				ConsoleColor::Print("That number is outside the available choices.\n", ConsoleColor::Ink::Red);
 				continue;
 			}
@@ -31,6 +34,7 @@ int Input::GetNumber(const std::string& prompt, int min, int max)
 		}
 		catch (...) // catch all 
 		{
+			Sound::Play(TarotConstants::ErrorSound);
 			ConsoleColor::Print("The cards require a valid number, mortal.\n", ConsoleColor::Ink::Red);
 		}
 	}
@@ -47,6 +51,7 @@ std::string Input::GetString(const std::string& prompt, bool allowEmpty)
 		{
 			return input;
 		}
+		Sound::Play(TarotConstants::ErrorSound);
 		ConsoleColor::Print("The void cannot answer an empty question.\n", ConsoleColor::Ink::Red);
 	}
 }
