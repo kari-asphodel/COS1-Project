@@ -43,6 +43,12 @@ void App::Run()
 			ConsoleColor::Print("\nThe cards do not recognize that choice.\n", ConsoleColor::Ink::Red);
 			break;
 		}
+
+		if (choice != 5)
+		{
+			Input::WaitForEnter();
+			ClearScreen();
+		}
 	}
 }
 
@@ -104,4 +110,9 @@ void App::DisplayWelcome() const
 
 )", ConsoleColor::Ink::Purple);
 	ConsoleColor::Print("        The cards are waiting...\n\n", ConsoleColor::Ink::Cyan);
+}
+
+void App::ClearScreen() const
+{
+	std::system("cls");
 }
