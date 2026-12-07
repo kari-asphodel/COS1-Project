@@ -17,4 +17,5 @@ namespace TarotConstants
 	constexpr const char* RevealSound("audio/reveal.wav");
 	constexpr const char* ErrorSound("audio/error.wav");
 	constexpr const char* GoodbyeSound("audio/goodbye.wav");
+	constexpr const char* AmbientSound("audio/ambience.wav");
 }

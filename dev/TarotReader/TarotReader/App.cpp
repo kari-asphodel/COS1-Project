@@ -61,8 +61,10 @@ void App::Run()
 
 		if (choice != TarotConstants::MenuMax)
 		{
+			//Sound::Loop(TarotConstants::AmbientSound);
 			Input::WaitForEnter();
 			ClearScreen();
+			//Sound::Stop();
 		}
 	}
 }
