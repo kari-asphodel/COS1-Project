@@ -19,10 +19,11 @@ void App::Run()
 
 	while (choice != TarotConstants::MenuMax)
 	{
-		if (!deck.IsLoad())
+		if (!deck.IsLoaded())
 		{
 			ConsoleColor::Print("\nThe tarot deck could not be loaded.\n", ConsoleColor::Ink::Red);
 			ConsoleColor::Print("\nThe program cannot continue.\n", ConsoleColor::Ink::Red);
+			Input::WaitForEnter();
 			return;
 		}
 		DisplayMenu();
