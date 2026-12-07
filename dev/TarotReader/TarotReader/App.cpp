@@ -1,6 +1,7 @@
 #include "App.h"
 #include "ConsoleColor.h"
 #include "Input.h"
+#include "TarotConstants.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -16,11 +17,11 @@ void App::Run()
 	DisplayWelcome();
 	int choice = 0;
 
-	while (choice != 5)
+	while (choice != TarotConstants::MenuMax)
 	{
 		DisplayMenu();
 
-		choice = Input::GetNumber("Choose your path: ", 1, 5);
+		choice = Input::GetNumber("Choose your path: ", TarotConstants::MenuMin, TarotConstants::MenuMax);
 
 		switch (choice)
 		{
@@ -44,7 +45,7 @@ void App::Run()
 			break;
 		}
 
-		if (choice != 5)
+		if (choice != TarotConstants::MenuMax)
 		{
 			Input::WaitForEnter();
 			ClearScreen();
@@ -73,8 +74,8 @@ void App::BrowseCards()
 	deck.DisplayDeck();
 	int cardChoice = 0;
 	std::cout << "\n";
-	cardChoice = Input::GetNumber("\nEnter a card number (0-21): ", 0, 21);
-	if (cardChoice >= 0 && cardChoice <= 21)
+	cardChoice = Input::GetNumber("\nEnter a card number (0-21): ", TarotConstants::FirstMajorArcana, TarotConstants::LastMajorArcana);
+	if (cardChoice >= TarotConstants::FirstMajorArcana && cardChoice <= TarotConstants::LastMajorArcana)
 	{
 		deck.DisplayCard(cardChoice);
 	}
