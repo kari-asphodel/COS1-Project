@@ -1,6 +1,8 @@
 #include "TarotReading.h"
 #include "ConsoleColor.h"
 #include "Input.h"
+#include "TarotConstants.h"
+#include "Sound.h"
 
 #include <cstdlib>
 #include <iomanip>
@@ -31,14 +33,20 @@ void TarotReading::OneCardReading()
 	std::cout << "Take a moment to consider your question.\n\n";
 	std::string question = Input::GetString("Enter your question or intention:\n");
 	ConsoleColor::Print("\nThe cards are shuffling...\n", ConsoleColor::Ink::Purple);
+	std::cout << std::flush;
+	Sound::Play(TarotConstants::ShuffleSound, false);
 	const TarotCard& card = deck.DrawCard();
 	bool isReversed = DetermineOrientation();
+	Sound::Play(TarotConstants::RevealSound);
 	ConsoleColor::Print("\nYour card is...\n", ConsoleColor::Ink::Cyan);
 	ConsoleColor::Print(card.GetAsciiArt(), ConsoleColor::Ink::Purple);
 	std::cout << "\n";
 	card.DisplayReading(isReversed);
 	ConsoleColor::Print("\nYour question: ", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n";
+	ReadingRecord record("ONE-CARD READING", question);
+	record.AddCard("", card.GetName(), isReversed);
+	history.push_back(record);
 }
 void TarotReading::ThreeCardReading()
 {
@@ -48,7 +56,8 @@ void TarotReading::ThreeCardReading()
 	std::cout << "Think about the situation you would like the cards to explore.\n\n";
 	std::string question = Input::GetString("Enter your question or intention:\n");
 	ConsoleColor::Print("The cards are shuffling...\n", ConsoleColor::Ink::Purple);
-
+	std::cout << std::flush;
+	Sound::Play(TarotConstants::ShuffleSound, false);
 	std::vector<int> selectedCards = deck.DrawUniqueCards(3);
 	const TarotCard& past = deck.GetCard(selectedCards[0]);
 	const TarotCard& present = deck.GetCard(selectedCards[1]);
@@ -57,7 +66,8 @@ void TarotReading::ThreeCardReading()
 	bool pastReversed = DetermineOrientation();
 	bool presentReversed = DetermineOrientation();
 	bool futureReversed = DetermineOrientation();
-
+	
+	Sound::Play(TarotConstants::RevealSound);
 	DisplayThreeCardSpread(past, pastReversed, present, presentReversed, future, futureReversed);
 	DisplayMeaning("PAST", past, pastReversed);
 	DisplayMeaning("PRESENT", present, presentReversed);
@@ -65,6 +75,11 @@ void TarotReading::ThreeCardReading()
 	ConsoleColor::Print("\n========================================\n", ConsoleColor::Ink::Purple);
 	ConsoleColor::Print("Your question:\n", ConsoleColor::Ink::Yellow);
 	std::cout << question << "\n";
+	ReadingRecord record("PAST - PRESENT - FUTURE", question);
+	record.AddCard("PAST", past.GetName(), pastReversed);
+	record.AddCard("PRESENT", present.GetName(), presentReversed);
+	record.AddCard("FUTURE", future.GetName(), futureReversed);
+	history.push_back(record);
 
 }
 
@@ -147,5 +162,26 @@ void TarotReading::DisplayMeaning(const std::string& position, const TarotCard& 
 	{
 		std::cout << card.GetUprightMeaning() << "\n"
 			;
+	}
+}
+
+void TarotReading::DisplayHistory() const
+{
+	ConsoleColor::Print("\n========================================\n", ConsoleColor::Ink::Purple);
+	ConsoleColor::Print("           READING HISTORY\n", ConsoleColor::Ink::Purple);
+	ConsoleColor::Print("\n========================================\n", ConsoleColor::Ink::Purple);
+
+	if (history.empty())
+	{
+		ConsoleColor::Print("\nThe cards have no stories to remember yet...\n", ConsoleColor::Ink::Cyan);
+		return;
+	}
+	for (size_t i = 0; i < history.size(); i++)
+	{
+		std::cout << "\n";
+		ConsoleColor::Print("Reading " + std::to_string(i + 1) + "\n", ConsoleColor::Ink::Yellow);
+	
+		history[i].Display();
+		std::cout << "\n";
 	}
 }
